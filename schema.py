@@ -2,7 +2,10 @@ from pydantic import BaseModel
 from typing import List, Optional
 
 class HotelEntry(BaseModel):
-    name: str
+    name: str  # Full combined name (e.g., "KINGSTON BUKIT BINTANG+FLAMINGO")
+    hotel_1: str  # First hotel name (e.g., "KINGSTON BUKIT BINTANG")
+    hotel_2: Optional[str] = None  # Second hotel name (e.g., "FLAMINGO")
+    hotel_3: Optional[str] = None  # Third hotel name (if exists)
     stars: int
     services: str
 

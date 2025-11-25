@@ -40,6 +40,9 @@ class DataExporter:
         # Define all fields
         fieldnames = [
             'name',
+            'hotel_1',
+            'hotel_2',
+            'hotel_3',
             'stars',
             'services',
             'price_single_toman',
@@ -59,7 +62,7 @@ class DataExporter:
             writer.writeheader()
 
             for hotel in self.hotel_data.hotels:
-                writer.writerow(hotel.dict())
+                writer.writerow(hotel.model_dump())
 
         print(f"✓ CSV exported to: {filename}")
         return filename
@@ -88,7 +91,10 @@ class DataExporter:
 
         # Define headers
         headers = [
-            'Hotel Name',
+            'Hotel Name (Full)',
+            'Hotel 1',
+            'Hotel 2',
+            'Hotel 3',
             'Stars',
             'Services',
             'Single (Toman)',
@@ -127,6 +133,9 @@ class DataExporter:
         for row_num, hotel in enumerate(self.hotel_data.hotels, 2):
             data = [
                 hotel.name,
+                hotel.hotel_1,
+                hotel.hotel_2,
+                hotel.hotel_3,
                 hotel.stars,
                 hotel.services,
                 hotel.price_single_toman,
@@ -147,27 +156,30 @@ class DataExporter:
                 cell.alignment = Alignment(vertical="center")
 
                 # Format numbers
-                if col_num >= 4 and value is not None:
-                    if col_num <= 8:  # Toman columns
+                if col_num >= 7 and value is not None:
+                    if col_num <= 11:  # Toman columns
                         cell.number_format = '#,##0'
                     else:  # USD columns
                         cell.number_format = '$#,##0.00'
 
         # Adjust column widths
         column_widths = {
-            'A': 30,  # Hotel Name
-            'B': 8,   # Stars
-            'C': 10,  # Services
-            'D': 15,  # Single Toman
-            'E': 15,  # Double Toman
-            'F': 15,  # 3rd Person Toman
-            'G': 18,  # Child w/ Bed Toman
-            'H': 18,  # Child No Bed Toman
-            'I': 12,  # Single USD
-            'J': 12,  # Double USD
-            'K': 12,  # 3rd Person USD
-            'L': 15,  # Child w/ Bed USD
-            'M': 15,  # Child No Bed USD
+            'A': 35,  # Hotel Name (Full)
+            'B': 25,  # Hotel 1
+            'C': 25,  # Hotel 2
+            'D': 25,  # Hotel 3
+            'E': 8,   # Stars
+            'F': 10,  # Services
+            'G': 15,  # Single Toman
+            'H': 15,  # Double Toman
+            'I': 15,  # 3rd Person Toman
+            'J': 18,  # Child w/ Bed Toman
+            'K': 18,  # Child No Bed Toman
+            'L': 12,  # Single USD
+            'M': 12,  # Double USD
+            'N': 12,  # 3rd Person USD
+            'O': 15,  # Child w/ Bed USD
+            'P': 15,  # Child No Bed USD
         }
 
         for col, width in column_widths.items():
@@ -198,9 +210,9 @@ class DataExporter:
 
         with open(filename, 'w', encoding='utf-8') as f:
             if pretty:
-                json.dump(self.hotel_data.dict(), f, indent=2, ensure_ascii=False)
+                json.dump(self.hotel_data.model_dump(), f, indent=2, ensure_ascii=False)
             else:
-                json.dump(self.hotel_data.dict(), f, ensure_ascii=False)
+                json.dump(self.hotel_data.model_dump(), f, ensure_ascii=False)
 
         print(f"✓ JSON exported to: {filename}")
         return filename
