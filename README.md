@@ -266,3 +266,31 @@ MIT
 
 Feel free to submit issues and enhancement requests!
 
+## PDF Support (Poppler Requirement)
+
+To convert PDF pages to images (`pdf2image`), you need Poppler installed.
+
+### Windows Installation Steps
+1. Download a Poppler build from: https://github.com/oschwartz10612/poppler-windows/releases/
+2. Extract the archive, e.g. to `C:\poppler`.
+3. Add `C:\poppler\Library\bin` to your system PATH or set an environment variable `POPPLER_PATH` pointing to that `bin` directory.
+
+### Setting `POPPLER_PATH`
+You can set it temporarily when starting the server (CMD):
+```cmd
+set POPPLER_PATH=C:\poppler\Library\bin
+python app.py
+```
+Or permanently via System Environment Variables.
+
+### Behavior in This App
+- Only the first 3 pages of a PDF are converted and merged vertically into a single JPEG.
+- If Poppler is missing, PDF uploads will fail with a clear error message advising installation.
+
+## Frontend Status Codes
+- `queued` – File accepted, waiting for worker.
+- `processing` – Initial steps.
+- `converting-pdf` – PDF pages being converted & merged.
+- `extracting` – AI extraction in progress.
+- `done` – Output ready for download.
+- `error` – Check the message (often Poppler not installed for PDFs).

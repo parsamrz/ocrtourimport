@@ -7,7 +7,8 @@ class HotelEntry(BaseModel):
     hotel_2: Optional[str] = None  # Second hotel name (e.g., "FLAMINGO")
     hotel_3: Optional[str] = None  # Third hotel name (if exists)
     stars: int
-    services: str
+    # Allow services to be missing/null in model responses
+    services: Optional[str] = None
 
     # Prices in Iranian Toman (main currency)
     price_single_toman: Optional[float] = None
@@ -22,6 +23,7 @@ class HotelEntry(BaseModel):
     third_person_usd: Optional[float] = None  # نفر سوم in USD
     child_with_bed_usd: Optional[float] = None
     child_no_bed_usd: Optional[float] = None
+    description: Optional[str] = None
 
 class HotelTable(BaseModel):
     hotels: List[HotelEntry]

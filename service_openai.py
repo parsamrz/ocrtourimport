@@ -87,8 +87,8 @@ class VisionExtractor:
         img_b64 = self.encode_image(image_path)
 
         prompt = (
-            "You are a precise data extraction expert. Extract the hotel pricing table from this image.\n\n"
-            "Return ONLY a JSON object with this exact schema:\n"
+            "You are a precise data extraction expert. Extract ALL hotel pricing tables visible in this image.\n\n"
+            "Return ONLY a single JSON object with this exact schema (merge rows from all tables into one list):\n"
             "{\n"
             '  "hotels": [\n'
             "    {\n"
@@ -111,6 +111,14 @@ class VisionExtractor:
             "    }\n"
             "  ]\n"
             "}\n\n"
+            "═══════════════════════════════════════════════════════════════\n"
+            "CRITICAL: MULTIPLE TABLES IN ONE IMAGE\n"
+            "═══════════════════════════════════════════════════════════════\n"
+            "• The image may contain two or more separate tables (e.g., different sections, side-by-side tables, or tables split by headings).\n"
+            "• You MUST scan the entire image and extract rows from ALL tables that correspond to hotel pricing.\n"
+            "• Merge all extracted rows from every table into a single array under the 'hotels' key.\n"
+            "• Do not stop after the first table. Do not output multiple JSON objects. Only one object with a single 'hotels' array.\n"
+            "• If tables use different column orders or languages, apply the mapping rules below for each table independently.\n\n"
             "═══════════════════════════════════════════════════════════════\n"
             "CRITICAL COLUMN MAPPING RULES (READ CAREFULLY):\n"
             "═══════════════════════════════════════════════════════════════\n\n"
@@ -277,14 +285,14 @@ class VisionExtractor:
             "  - If no service code found, use null\n\n"
             
             "• ROW EXTRACTION:\n"
-            "  - Extract ALL visible hotel rows from the table\n"
-            "  - Each row represents one hotel entry\n"
-            "  - Skip header rows and empty rows\n"
-            "  - Maintain order as shown in table\n\n"
+            "  - Extract ALL visible hotel rows from ALL tables in the image.\n"
+            "  - Each row represents one hotel entry.\n"
+            "  - Skip header rows and empty rows.\n"
+            "  - Maintain the overall reading order: top-to-bottom, then left-to-right for separate tables.\n\n"
             
             "• OUTPUT FORMAT:\n"
             "  - Return ONLY the raw JSON object\n"
-            "  - NO markdown code fences (no ```json or ```)\n"
+            "  - NO markdown code fences (no ```json or ``` )\n"
             "  - NO explanations, NO comments, NO additional text before or after\n"
             "  - Use double quotes for all JSON keys and string values\n"
             "  - Use null for missing values (not 'null' string)"
