@@ -14,7 +14,7 @@ def test_extraction():
     #     return
 
     # Initialize extractor
-    extractor = VisionExtractor(api_key="apikey 8ac8a282-4e05-5b15-8b49-79191d43f8fc")
+    extractor = VisionExtractor(api_key="")
 
     # Test with image 2 (has clear multi-hotel examples)
     image_path = "images/img2.jpg"
